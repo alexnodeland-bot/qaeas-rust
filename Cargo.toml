@@ -1,0 +1,56 @@
+[package]
+name = "qaeas-quantum"
+version = "0.1.0"
+edition = "2021"
+authors = ["Alex Nodeland"]
+description = "Quantum-accelerated audio synthesis patch evolution (Rust integration with fugue-evo + quiver)"
+license = "MIT"
+
+[dependencies]
+# Quantum hardware backends
+reqwest = { version = "0.11", features = ["json"] }
+tokio = { version = "1", features = ["full"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# Audio processing
+ndarray = "0.15"
+ndarray-linalg = "0.15"
+
+# Error handling
+anyhow = "1.0"
+thiserror = "1.0"
+
+# Utilities
+sha2 = "0.10"
+hex = "0.4"
+
+# Async trait
+async-trait = "0.1"
+
+# Testing
+mockall = "0.12"
+
+[dev-dependencies]
+tokio-test = "0.4"
+approx = "0.5"
+
+[[bin]]
+name = "qaeas"
+path = "src/main.rs"
+
+[lib]
+name = "qaeas_quantum"
+path = "src/lib.rs"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+
+# Note: fugue-evo and quiver are external dependencies
+# They should be added when integrating with those projects
+#
+# [dependencies]
+# fugue-evo = { path = "../fugue-evo" }
+# quiver = { path = "../quiver" }
